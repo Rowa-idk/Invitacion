@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una preguntita...</title>
+    <style>
+        body {
+            /* He cambiado el color aquí por tu tono Periwinkle */
+            background-color: #E3D9FC; 
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            /* CASILLA (TARJETA): Ahora es Peach Fuzz */
+            background-color: #FFD8BE; 
+            padding: 40px;
+            border-radius: 20px;
+            /* Sombra suave para que resalte un poco sobre el fondo */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h1 {
+            color: #6a5acd; /* Un morado un poco más oscuro para que combine con el Periwinkle */
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btnSi {
+            background-color: #7b68ee; /* Un tono que armoniza con el Periwinkle */
+            color: white;
+            box-shadow: 0 4px 15px rgba(123, 104, 238, 0.3);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.05);
+        }
+
+        #btnNo {
+            background-color: #ff7675; /* Un tono rosado/coral que resalta sobre el fondo */
+            color: white;
+            position: absolute;
+            box-shadow: 0 4px 15px rgba(255, 118, 117, 0.3);
+        }
+
+        #mensajeExito {
+            display: none;
+        }
+
+        #mensajeExito h2 {
+            color: #7b68ee;
+            font-size: 28px;
+        }
+
+        #mensajeExito p {
+            color: #555;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Pregunta principal -->
+        <div id="cajaPregunta">
+            <h1>¿Te gustaría salir conmigo? 💖</h1>
+            <div class="buttons">
+                <button id="btnSi" class="btn">¡Sí!</button>
+                <button id="btnNo" class="btn">No</button>
+            </div>
+        </div>
+
+        <!-- Mensaje cuando le den a "Sí" -->
+        <div id="mensajeExito">
+            <h2>¡Sabía que dirías que sí! 🥰</h2>
+            <p>Prepárate, la pasaremos increíble. Escríbeme para coordinar los detalles. ✨</p>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const cajaPregunta = document.getElementById('cajaPregunta');
+        const mensajeExito = document.getElementById('mensajeExito');
+
+        // Función para mover el botón "No" a una posición aleatoria dentro de la pantalla
+        function moverBoton() {
+            const maxX = window.innerWidth - btnNo.offsetWidth - 50;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 50;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Se mueve cuando pasas el mouse por encima (PC) o intentas tocarlo (Celular)
+        btnNo.addEventListener('mouseover', moverBoton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que se presione en celulares
+            moverBoton();
+        });
+
+        // Acción al hacer clic en "Sí"
+        btnSi.addEventListener('click', () => {
+            cajaPregunta.style.display = 'none';
+            mensajeExito.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
